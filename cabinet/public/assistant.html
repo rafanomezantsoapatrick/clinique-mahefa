@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f4" />
+    <title>Clairon — Assistant dentaire</title>
+    <link rel="stylesheet" href="/assistant.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="brand">
+          <div class="mark" aria-hidden="true">✦</div>
+          <div><strong>Jean Patrick</strong><small>Assistant dentaire</small></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div id="health" class="health" data-state="checking" role="status">
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="healthText">Vérification…</span>
+          </div>
+          <a
+            href="/patient/login"
+            style="padding: 8px 14px; border: 1px solid #dce7e1; border-radius: 8px; color: #1c6b55; text-decoration: none; font-size: 12px; font-weight: 700; background: #f4f8f5; white-space: nowrap;"
+          >
+            Espace patient →
+          </a>
+          <a
+            href="/login"
+            style="padding: 8px 12px; color: #71817b; text-decoration: none; font-size: 11px; white-space: nowrap;"
+          >
+            Espace équipe
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <h1>Comment puis-je vous aider ?</h1>
+          <p>Posez une question sur les informations et protocoles de la clinique.</p>
+        </section>
+
+        <section id="chat" class="chat" aria-label="Conversation" aria-live="polite">
+          <div class="message assistant">
+            <div class="bubble-mark" aria-hidden="true">✦</div>
+            <div class="bubble">Bonjour ! Je peux vous aider à retrouver les informations disponibles de la clinique. Que souhaitez-vous savoir ?</div>
+          </div>
+        </section>
+
+        <nav class="suggestions" aria-label="Questions suggérées">
+          <button type="button">Quels soins dentaires sont proposés ?</button>
+          <button type="button">Comment prendre rendez-vous au cabinet ?</button>
+          <button type="button">Que faire en cas d’urgence dentaire ?</button>
+        </nav>
+
+        <form id="questionForm">
+          <textarea id="question" rows="1" maxlength="2000" placeholder="Écrire une question…" aria-label="Votre question" required></textarea>
+          <button id="send" class="send" type="submit" aria-label="Envoyer la question">➤</button>
+        </form>
+
+        <p class="disclaimer">
+          Les réponses sont générées à partir des informations disponibles et peuvent être inexactes.
+          Cet assistant ne pose pas de diagnostic et ne réserve pas de rendez-vous.
+          En cas d’urgence, contactez les services d’urgence locaux.
+        </p>
+      </main>
+
+      <footer>Assistant de coordination clinique</footer>
+    </div>
+
+    <script>
+      const chat = document.querySelector('#chat')
+      const form = document.querySelector('#questionForm')
+      const input = document.querySelector('#question')
+      const sendButton = document.querySelector('#send')
+      const health = document.querySelector('#health')
+      const healthText = document.querySelector('#healthText')
+
+      function addMessage(text, role) {
+        const message = document.createElement('div')
+        message.className = `message ${role}`
+        const mark = document.createElement('div')
+        mark.className = 'bubble-mark'
+        mark.setAttribute('aria-hidden', 'true')
+        mark.textContent = role === 'assistant' ? '✦' : '•'
+        const bubble = document.createElement('div')
+        bubble.className = 'bubble'
+        bubble.textContent = text
+        message.append(mark, bubble)
+        chat.append(message)
+        chat.scrollTop = chat.scrollHeight
+        return bubble
+      }
+
+      function addTyping() {
+        const message = document.createElement('div')
+        message.className = 'message assistant'
+        message.dataset.typing = 'true'
+        const mark = document.createElement('div')
+        mark.className = 'bubble-mark'
+        mark.setAttribute('aria-hidden', 'true')
+        mark.textContent = '✦'
+        const bubble = document.createElement('div')
+        bubble.className = 'bubble'
+        const typing = document.createElement('div')
+        typing.className = 'typing'
+        typing.innerHTML = '<i></i><i></i><i></i>'
+        bubble.append(typing)
+        message.append(mark, bubble)
+        chat.append(message)
+        chat.scrollTop = chat.scrollHeight
+        return message
+      }
+
+      function addSources(bubble, sources) {
+        if (!sources || !sources.length) return
+        const wrap = document.createElement('div')
+        wrap.className = 'sources'
+        sources.forEach((s) => {
+          const tag = document.createElement('span')
+          tag.className = 'source'
+          tag.textContent = s.title
+          wrap.append(tag)
+        })
+        bubble.append(wrap)
+      }
+
+      function setLoading(loading) {
+        sendButton.disabled = loading
+        input.disabled = loading
+      }
+
+      async function checkHealth() {
+        try {
+          const response = await fetch('/api/health/ai')
+          if (!response.ok) throw new Error(`HTTP ${response.status}`)
+          const info = await response.json()
+          health.dataset.state = info.available ? 'online' : 'offline'
+          healthText.textContent = info.available
+            ? `IA connectée · ${info.provider || 'Groq'}`
+            : 'IA indisponible · réponses documentaires'
+        } catch {
+          health.dataset.state = 'offline'
+          healthText.textContent = 'API indisponible'
+        }
+      }
+
+      async function ask(question) {
+        const text = String(question ?? '').trim()
+        if (!text || sendButton.disabled) return
+        addMessage(text, 'user')
+        input.value = ''
+        setLoading(true)
+        const typing = addTyping()
+        try {
+          const response = await fetch('/api/ai/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: text })
+          })
+          const data = await response.json().catch(() => null)
+          typing.remove()
+          if (!response.ok) {
+            throw new Error(data?.error || `Erreur serveur (${response.status})`)
+          }
+          if (typeof data?.answer !== 'string' || !data.answer.trim()) {
+            throw new Error('Le service IA a renvoyé une réponse vide.')
+          }
+          const bubble = addMessage(data.answer, 'assistant')
+          addSources(bubble, data.sources)
+        } catch (err) {
+          typing.remove()
+          const bubble = addMessage(err.message || 'Impossible de contacter l’assistant.', 'assistant')
+          bubble.classList.add('error')
+        } finally {
+          setLoading(false)
+          input.focus()
+        }
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        ask(input.value)
+      })
+
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault()
+          ask(input.value)
+        }
+      })
+
+      input.addEventListener('input', () => {
+        input.style.height = 'auto'
+        input.style.height = Math.min(input.scrollHeight, 140) + 'px'
+      })
+
+      document.querySelectorAll('.suggestions button').forEach((button) => {
+        button.addEventListener('click', () => ask(button.textContent))
+      })
+
+      checkHealth()
+      setInterval(checkHealth, 60_000)
+    </script>
+  </body>
+</html>

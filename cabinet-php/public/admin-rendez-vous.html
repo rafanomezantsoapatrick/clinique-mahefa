@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Valider RDV</title>
+<style>body{margin:0;font-family:system-ui;background:#f6f7fb}.wrap{max-width:1000px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px}table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px}.btn{padding:8px 14px;border-radius:20px;border:0;cursor:pointer}.btn-val{background:#22c55e;color:#fff;font-weight:bold}.btn-ref{background:#ef4444;color:#fff}.badge-att{background:#fef9c3;padding:4px 10px;border-radius:20px}.badge-val{background:#dcfce7;padding:4px 10px;border-radius:20px}.badge-ref{background:#ffe4e4;padding:4px 10px;border-radius:20px}</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📅 Validation Rendez-vous - Admin</h1>
+<div class="card"><table><thead><tr><th>Patient</th><th>Date</th><th>Motif</th><th>Statut</th><th>Action</th></tr></thead><tbody id="list"><tr><td colspan="5">Chargement...</td></tr></tbody></table></div>
+</div>
+<script>
+function nomPatient(p){ if(!p) return 'Inconnu'; if(typeof p==='string') return p; return p.name||p.nom||p.email||('Patient #'+(p.id||'')); }
+
+let rdv = JSON.parse(localStorage.getItem('demo_rdv')||'[]');
+if(!rdv.length){
+  rdv = [
+    {id:1, patient:"Jean", date:"2026-12-05T10:00", motif:"Détartrage", status:"en_attente"},
+    {id:2, patient:"Marie", date:"2026-12-06T14:00", motif:"Carie", status:"en_attente"},
+    {id:3, patient:"Paul", date:"2026-12-04T09:00", motif:"Contrôle", status:"valide"}
+  ];
+  localStorage.setItem('demo_rdv', JSON.stringify(rdv));
+}
+function render(){
+  document.getElementById('list').innerHTML = rdv.map(x=>{
+    let badge = x.status==='valide' ? '<span class="badge-val">✅ Validé</span>' : x.status==='refuse' ? '<span class="badge-ref">❌ Refusé</span>' : '<span class="badge-att">⏳ En attente</span>';
+    return `<tr><td><b>${nomPatient(x.patient)}</b></td><td>${(x.date||'').replace('T',' à ')}</td><td>${x.motif}</td><td>${badge}</td><td><button class="btn btn-val" onclick="valider(${x.id})">✅ VALIDER</button> <button class="btn btn-ref" onclick="refuser(${x.id})">❌ Refuser</button></td></tr>`;
+  }).join('');
+}
+function valider(id){ rdv = rdv.map(x=> x.id===id ? {...x, status:'valide'} : x); localStorage.setItem('demo_rdv', JSON.stringify(rdv)); render(); alert('Rendez-vous Validé !'); }
+function refuser(id){ rdv = rdv.map(x=> x.id===id ? {...x, status:'refuse'} : x); localStorage.setItem('demo_rdv', JSON.stringify(rdv)); render(); alert('Rendez-vous Refusé !'); }
+render();
+</script>
+</body></html>

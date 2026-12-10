@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - CRUD Patients</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f6f7fb}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px #0001;margin-bottom:16px}
+input{padding:10px;border:1px solid #ddd;border-radius:10px;width:100%;margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{padding:9px 14px;border-radius:20px;border:0;cursor:pointer}
+.btn-dark{background:#111;color:#fff}.btn-edit{background:#eef2ff}.btn-del{background:#ffe4e4}.btn-cancel{background:#eee}
+table{width:100%;background:#fff;border-radius:12px;border-collapse:collapse;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
+.search{margin-bottom:12px}
+</style></head>
+<body>
+<script>
+// PAGE ADMIN UNIQUEMENT
+fetch('/api/auth/me').then(r=>r.json()).then(d=>{
+  if(!d.user || d.user.role!=='admin'){ alert('Accès réservé à l’administrateur'); location.href='/dashboard.html'; }
+});
+</script>
+
+<div class="wrap">
+<h1>👥 Gestion Patients - CRUD</h1>
+<p style="color:#666">Admin uniquement : Créer, Modifier, Supprimer</p>
+
+<div class="card">
+<h3 id="formTitle">➕ Ajouter un patient</h3>
+<input id="f-name" placeholder="Nom complet *">
+<div class="row"><input id="f-email" placeholder="Email *"><input id="f-phone" placeholder="Téléphone"></div>
+<input id="f-id" type="hidden">
+<div style="display:flex;gap:8px">
+<button class="btn btn-dark" id="saveBtn">Enregistrer</button>
+<button class="btn btn-cancel" id="cancelBtn" style="display:none">Annuler</button>
+</div>
+<p id="msg" style="font-size:13px;color:green"></p>
+</div>
+
+<div class="card">
+<input id="search" class="search" placeholder="🔍 Rechercher un patient...">
+<table><thead><tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Actions</th></tr></thead><tbody id="list"><tr><td colspan="4">Chargement...</td></tr></tbody></table>
+</div>
+</div>
+
+<script src="/navbar.js"></script>
+<script>
+let patients = [];
+let editingId = null;
+
+async function load(){
+  try{
+    const r = await fetch('/api/patients').then(r=>r.json());
+    patients = r.patients || r.data || (Array.isArray(r)?r:[]);
+    if(!patients.length) throw new Error('vide');
+  }catch(e){
+    // Fallback local si API pas encore prête - pour tester le CRUD
+    patients = JSON.parse(localStorage.getItem('demo_patients')||'[{"id":1,"name":"Jean","email":"jean@test.fr","phone":"034 00 000 00"},{"id":2,"name":"Marie","email":"marie@test.fr","phone":"034 11 111 11"}]');
+  }
+  render();
+}
+function render(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const filtered = patients.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.email||'').toLowerCase().includes(q));
+  document.getElementById('list').innerHTML = filtered.length ? filtered.map(p=>`
+    <tr><td><b>${p.name||'-'}</b></td><td>${p.email||'-'}</td><td>${p.phone||'-'}</td>
+    <td><button class="btn btn-edit" onclick="editPatient('${p.id||p._id}')">✏️ Modifier</button> <button class="btn btn-del" onclick="deletePatient('${p.id||p._id}')">🗑️ Supprimer</button></td></tr>`).join('')
+    : '<tr><td colspan="4">Aucun patient</td></tr>';
+}
+async function save(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  if(!name||!email) return alert('Nom et Email obligatoires');
+  const data={name,email,phone};
+  try{
+    if(editingId){
+      await fetch('/api/patients/'+editingId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    } else {
+      await fetch('/api/patients',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    }
+    // Si API OK, recharge
+    await load();
+  }catch(e){}
+  // Fallback local pour démo
+  if(editingId){
+    patients = patients.map(p=> (String(p.id)===String(editingId)? {...p,...data}:p));
+  } else {
+    patients.push({id:Date.now(),...data});
+  }
+  localStorage.setItem('demo_patients', JSON.stringify(patients));
+  document.getElementById('msg').textContent='✅ Enregistré !';
+  resetForm(); render();
+}
+function editPatient(id){
+  const p = patients.find(x=>String(x.id||x._id)===String(id));
+  if(!p) return;
+  editingId=id;
+  document.getElementById('f-name').value=p.name||'';
+  document.getElementById('f-email').value=p.email||'';
+  document.getElementById('f-phone').value=p.phone||'';
+  document.getElementById('formTitle').textContent='✏️ Modifier le patient';
+  document.getElementById('cancelBtn').style.display='inline-block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function deletePatient(id){
+  if(!confirm('Supprimer ce patient ?')) return;
+  try{ await fetch('/api/patients/'+id,{method:'DELETE'}); }catch(e){}
+  patients = patients.filter(p=>String(p.id||p._id)!==String(id));
+  localStorage.setItem('demo_patients', JSON.stringify(patients));
+  render();
+}
+function resetForm(){
+  editingId=null;
+  document.getElementById('f-name').value='';document.getElementById('f-email').value='';document.getElementById('f-phone').value='';
+  document.getElementById('formTitle').textContent='➕ Ajouter un patient';
+  document.getElementById('cancelBtn').style.display='none';
+}
+document.getElementById('saveBtn').onclick=save;
+document.getElementById('cancelBtn').onclick=resetForm;
+document.getElementById('search').oninput=render;
+load();
+</script>
+</body></html>

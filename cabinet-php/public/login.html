@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion - Cabinet Dentaire</title>
+<link rel="stylesheet" href="/assistant.css">
+<style>body{display:flex;align-items:center;justify-content:center;min-height:100vh}.card{width:100%;max-width:380px;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.1)}input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;cursor:pointer}#err{color:#dc2626;min-height:20px;font-size:14px}</style>
+</head><body>
+<div class="card">
+<h2>🦷 Cabinet Dentaire</h2><p>Connexion administrateur</p>
+<div id="err"></div>
+<input id="email" type="email" placeholder="Email admin" value="">
+<input id="password" type="password" placeholder="Mot de passe">
+<button id="btn">Se connecter</button>
+<p style="font-size:13px;margin-top:14px">Patient ? <a href="/patient-login.html">Espace patient</a></p>
+</div>
+<script>
+document.getElementById('btn').onclick = async () => {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const r = await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const d = await r.json();
+  if(!r.ok){ document.getElementById('err').textContent = d.error || 'Erreur'; return; }
+  location.href = '/dashboard.html';
+};
+</script></body></html>

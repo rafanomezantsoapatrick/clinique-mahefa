@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard - Cabinet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f6f7fb;color:#111}
+header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px #0001;position:sticky;top:0}
+.btn{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;text-decoration:none;color:#111;font-size:14px}
+.btn-primary{background:#111;color:#fff;border-color:#111}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px #0001}
+.card b{font-size:28px;display:block}
+.card span{color:#666;font-size:13px}
+h2{margin:24px 0 10px}
+table{width:100%;background:#fff;border-radius:12px;overflow:hidden;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px;background:#eef2ff}
+.hidden{display:none}
+</style>
+<script>
+function nomPatient(x){
+  if(!x) return 'Moi';
+  if(typeof x==='string') return x;
+  if(typeof x==='object') return x.name || x.nom || x.full_name || x.email || ('Patient #'+(x.id||''));
+  return String(x);
+}
+function nomStatut(s){
+  if(!s) return 'En attente';
+  if(typeof s==='object') s = s.label || s.name || s.nom || s.status || s.value || '';
+  const map = {pending:'En attente', confirmed:'Confirmé', cancelled:'Annulé', valide:'Confirmé', refuse:'Annulé', 'En attente':'En attente'};
+  return map[s] || s;
+}
+function dateRdv(x){
+  const d = x.date || x.date_rdv || x.datetime || x.created_at || '';
+  return typeof d==='string' ? d.replace('T',' à ') : d;
+}
+function motifRdv(x){ return x.motif || x.reason || x.title || ''; }
+
+async function validerRdv(id){
+  const r = await fetch(`/api/appointments/${id}`, {method:'PATCH', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({status:'confirmed'})});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok){ alert('Erreur: ' + (j.error||r.status)); return; }
+  alert('✅ Rendez-vous confirmé et sauvegardé !');
+  location.reload();
+}
+async function refuserRdv(id){
+  if(!confirm('Refuser ce rendez-vous ?')) return;
+  const r = await fetch(`/api/appointments/${id}`, {method:'PATCH', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({status:'cancelled'})});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok){ alert('Erreur: ' + (j.error||r.status)); return; }
+  alert('❌ Rendez-vous refusé');
+  location.reload();
+}
+</script>
+</head>
+<body>
+<header>
+<div><strong id="userName">...</strong> <span id="userRole" class="badge">...</span></div>
+<div><a class="btn" href="/assistant.html">💬 Assistant</a> <button class="btn" id="logoutBtn">Déconnexion</button></div>
+</header>
+<main>
+<h1 id="title">Dashboard</h1>
+<p id="subtitle" style="color:#666"></p>
+
+<!-- ADMIN -->
+<div id="adminView" class="hidden">
+<div class="grid">
+<div class="card"><b id="statPatients">-</b><span>Patients inscrits</span></div>
+<div class="card"><b id="statRdv">-</b><span>Rendez-vous</span></div>
+<div class="card"><b id="statToday">-</b><span>Rendez-vous aujourd'hui</span></div>
+</div>
+<h2>Derniers patients</h2>
+<table><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th></tr></thead><tbody id="patientsList"><tr><td colspan="3">Chargement...</td></tr></tbody></table>
+<h2>Rendez-vous</h2>
+<table><thead><tr><th>Patient</th><th>Date</th><th>Motif</th><th>Statut</th><th>Action</th></tr></thead><tbody id="rdvList"><tr><td colspan="3">Chargement...</td></tr></tbody></table>
+</div>
+
+<!-- PATIENT -->
+
+<div id="patientView">
+  <div class="card">
+    <h3>📅 Demander un rendez-vous</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="p-date" type="datetime-local" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:10px">
+      <input id="p-motif" placeholder="Motif (ex: Mal de dent)" style="flex:2;padding:10px;border:1px solid #ddd;border-radius:10px">
+      <button onclick="demanderRdv()" style="background:#111;color:#fff;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">Demander</button>
+    </div>
+    <p id="p-msg" style="font-size:13px;color:green"></p>
+  </div>
+  <div class="card">
+    <h3>Mes rendez-vous - Statut</h3>
+    <div id="myRdv">Chargement...</div>
+  </div>
+ class="hidden">
+<div class="grid">
+<div class="card"><b id="myRdvCount">-</b><span>Mes rendez-vous</span></div>
+<div class="card"><b>✅</b><span>Compte actif</span></div>
+</div>
+<h2>Mes prochains rendez-vous</h2>
+<table><thead><tr><th>Date</th><th>Motif</th><th>Statut</th></tr></thead><tbody id="myRdvList"><tr><td colspan="3">Chargement...</td></tr></tbody></table>
+<h2>Mes infos</h2>
+<div class="card"><div id="myInfos">...</div></div>
+<p style="margin-top:16px"><a class="btn btn-primary" href="/assistant.html">Poser une question à l'assistant →</a></p>
+</div>
+</main>
+<script>
+async function load(){
+  const me = await fetch('/api/auth/me').then(r=>r.json()).catch(()=>({}));
+  if(!me.user){ location.href='/login.html'; return; }
+  const u = me.user;
+  document.getElementById('userName').textContent = u.name || u.email;
+  document.getElementById('userRole').textContent = u.role;
+  // SECURITE: Seul l'admin voit la vue admin
+  const params = new URLSearchParams(location.search);
+  if(params.get('view')==='admin' && u.role!=='admin'){
+    alert('Accès réservé à l\'administrateur');
+    location.href='/dashboard.html';
+    return;
+  }
+  if(u.role==='admin'){
+    document.getElementById('adminView').classList.remove('hidden');
+    document.getElementById('title').textContent='Dashboard Admin';
+    document.getElementById('subtitle').textContent='Vue d’ensemble du cabinet';
+    // Patients
+    try{
+      const p = await fetch('/api/patients').then(r=>r.json());
+      const list = p.patients || p.data || p || [];
+      document.getElementById('statPatients').textContent = Array.isArray(list)?list.length:'-';
+      document.getElementById('patientsList').innerHTML = list.length? list.slice(0,10).map(x=>`<tr><td>${x.name||x.nom||'-'}</td><td>${x.email||'-'}</td><td>${x.role||'patient'}</td></tr>`).join('') : '<tr><td colspan="3">Aucun patient trouvé (API /api/patients à vérifier)</td></tr>';
+    }catch(e){ document.getElementById('patientsList').innerHTML='<tr><td colspan="3">API patients non disponible</td></tr>'; }
+    // RDV
+    try{
+      const r = await fetch('/api/appointments').then(r=>r.json());
+      const list = r.appointments || r.data || r || [];
+      const arr = Array.isArray(list)?list:[];
+      document.getElementById('statRdv').textContent = arr.length;
+      const today = new Date().toISOString().slice(0,10);
+      document.getElementById('statToday').textContent = arr.filter(x=>(x.date||'').startsWith(today)).length;
+      document.getElementById('rdvList').innerHTML = arr.length? arr.slice(0,10).map(x=>`<tr><td>${nomPatient(x.patient)||x.patient_name||x.email||'-'}</td><td>${x.date||x.date_rdv||'-'}</td><td>${x.motif||x.reason||'-'}</td><td>${nomStatut(x.status)}</td><td><button onclick="validerRdv('${x.id}')" style="background:#22c55e;color:#fff;border:0;padding:6px 12px;border-radius:20px;cursor:pointer;font-weight:bold">✅ VALIDER</button> <button onclick="refuserRdv('${x.id}')" style="background:#ef4444;color:#fff;border:0;padding:6px 12px;border-radius:20px;cursor:pointer">❌ Refuser</button></td></tr>`).join('') : '<tr><td colspan="5">Aucun rendez-vous</td></tr>';
+    }catch(e){ document.getElementById('rdvList').innerHTML='<tr><td colspan="3">API rendez-vous non disponible</td></tr>'; }
+  } else {
+    document.getElementById('patientView').classList.remove('hidden');
+    document.getElementById('title').textContent='Bonjour '+ (u.name||'') + ' 👋';
+    document.getElementById('subtitle').textContent='Votre espace patient';
+    document.getElementById('myInfos').innerHTML = `<b>Nom:</b> ${u.name||'-'}<br><b>Email:</b> ${u.email||'-'}<br><b>Rôle:</b> ${u.role}`;
+    try{
+      const r = await fetch('/api/appointments?mine=1').then(r=>r.json());
+      const list = r.appointments || r.data || r || [];
+      const arr = Array.isArray(list)?list:[];
+      document.getElementById('myRdvCount').textContent = arr.length;
+      document.getElementById('myRdvList').innerHTML = arr.length? arr.map(x=>`<tr><td>${x.date||x.date_rdv||'-'}</td><td>${x.motif||x.reason||'-'}</td><td><span class="badge">${nomStatut(x.status)}</span></td></tr>`).join('') : '<tr><td colspan="3">Aucun rendez-vous pour le moment</td></tr>';
+    }catch(e){ document.getElementById('myRdvCount').textContent='0'; document.getElementById('myRdvList').innerHTML='<tr><td colspan="3">Aucun rendez-vous</td></tr>'; }
+  }
+}
+document.getElementById('logoutBtn').onclick = async ()=>{ await fetch('/api/auth/logout',{method:'POST'}); location.href='/login.html'; };
+load();
+</script>
+<script src="/navbar.js"></script>
+
+<script>
+async function loadMyRdv(){
+  let all = [];
+  try{
+    const r = await fetch('/api/appointments').then(r=>r.json());
+    all = r.appointments || r.data || (Array.isArray(r)?r:[]);
+    if(!all.length) throw new Error('vide');
+  }catch(e){
+    all = JSON.parse(localStorage.getItem('demo_rdv')||'[]');
+  }
+  // Pour l'instant on montre tous les RDV (en vrai on filtrera par user_id)
+  const el = document.getElementById('myRdv');
+  if(!el) return;
+  if(!all.length){ el.innerHTML='Aucun rendez-vous pour le moment'; return; }
+  el.innerHTML = all.map(x=>{
+    const s = nomStatut(x.status);
+    const badge = s==='valide' ? '<span style="background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px">✅ Validé par l\'admin</span>' : s==='refuse' ? '<span style="background:#ffe4e4;padding:4px 10px;border-radius:20px;font-size:12px">❌ Refusé par l\'admin</span>' : '<span style="background:#fef9c3;padding:4px 10px;border-radius:20px;font-size:12px">⏳ En attente de validation</span>';
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee"><div><b>${nomPatient(x.patient)}</b> - ${dateRdv(x)}<br><small style="color:#666">${motifRdv(x)}</small></div>${badge}</div>`;
+  }).join('');
+}
+async function demanderRdv(){
+  const date = document.getElementById('p-date').value;
+  const motif = document.getElementById('p-motif').value.trim();
+  if(!date) return alert('Choisis une date');
+  const me = await fetch('/api/auth/me').then(r=>r.json()).catch(()=>({}));
+  const data = { patient: me.user?.name || 'Moi', date, motif: motif||'Consultation', status:'en_attente' };
+  try{ await fetch('/api/appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }catch(e){}
+  let all = JSON.parse(localStorage.getItem('demo_rdv')||'[]');
+  all.push({id:Date.now(),...data});
+  localStorage.setItem('demo_rdv', JSON.stringify(all));
+  document.getElementById('p-msg').textContent = '✅ Demande envoyée ! En attente de validation par l\'admin.';
+  document.getElementById('p-motif').value='';
+  loadMyRdv();
+}
+// Charge au démarrage si vue patient
+setTimeout(loadMyRdv, 500);
+</script>
+
+</body></html>

@@ -1,0 +1,12 @@
+node_modules/
+.git/
+.gitignore
+data/
+*.log
+cookies*.txt
+.vscode/
+.idea/
+.DS_Store
+Dockerfile
+docker-compose.yml
+*.bak

@@ -1,0 +1,682 @@
+{
+    "patients": [
+        {
+            "id": "p1",
+            "name": "Patrick",
+            "initials": "SM",
+            "age": 28,
+            "phone": "+261349377530",
+            "email": "rafanomezantsoapatrick@gmail.com",
+            "concern": "Suivi endocrinologie",
+            "color": "#f1d4c6"
+        },
+        {
+            "id": "p2",
+            "name": "Marc Dubois",
+            "initials": "MD",
+            "age": 61,
+            "phone": "06 83 12 44 26",
+            "email": "marc.dubois@email.fr",
+            "concern": "Bilan cardiovasculaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "p3",
+            "name": "Amélie Bernard",
+            "initials": "AB",
+            "age": 28,
+            "phone": "07 21 08 64 55",
+            "email": "amelie.bernard@email.fr",
+            "concern": "Consultation générale",
+            "color": "#d8d0e4"
+        },
+        {
+            "id": "p4",
+            "name": "Thomas Leroy",
+            "initials": "TL",
+            "age": 47,
+            "phone": "06 55 97 31 02",
+            "email": "thomas.leroy@email.fr",
+            "concern": "Douleur lombaire",
+            "color": "#ead7aa"
+        },
+        {
+            "id": "8f085f50-e1e3-46da-9071-73f083f5b2b8",
+            "name": "jean",
+            "initials": "J",
+            "age": 25,
+            "phone": "03333333",
+            "email": "jean@gmail.com",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "cc95ebd6ec83b5bebf7f191c393d3492",
+            "name": "Patient 2030",
+            "initials": "P2",
+            "age": 0,
+            "phone": "",
+            "email": "patient2030@test.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "b36b7c481f1b0fca86c9745dbea54f8c",
+            "name": "Patient 2031",
+            "initials": "P2",
+            "age": 0,
+            "phone": "",
+            "email": "patient2031@test.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "1e8901fab1ad25ad29c3f390cdab4478",
+            "name": "Patient Unique",
+            "initials": "PU",
+            "age": 0,
+            "phone": "",
+            "email": "patient-unique-2026@test.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "fe48dbc8c3a020c7fa5d049cb245c633",
+            "name": "Jpatrick",
+            "initials": "J",
+            "age": 0,
+            "phone": "",
+            "email": "jean80@gmail.com",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "c1cf1968af400ccce442bb231022b62e",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910224@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "db39386e855e9b959babfb7f7f40ba4c",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910296@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "19c74f2bb9813e8364cc4a677682c13e",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910414@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "545bec367f532ff6b1b175c41eb5aac5",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910464@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "79563b10ab5af84a890fc14e5839b36f",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910476@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "adb8cc6c9f960e8b983c2faaa92f44d7",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910544@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "5873efc0cdc60686af08de5921925edf",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910617@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "5c71f03b05afeb8623452e0cdc29a534",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910776@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "0fa941bf342a1d07be9b43caa31f450a",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910858@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "0e36e277b644ef77834ce6d04f7e9b2f",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796910952@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "60d18bde1700b30fb67e416b503e21ae",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796911006@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        },
+        {
+            "id": "0a60548554fae8b6dc59691090edb617",
+            "name": "Test Patient PHPUnit",
+            "initials": "TP",
+            "age": 30,
+            "phone": "0340000000",
+            "email": "test-1796911045@phpunit.fr",
+            "concern": "Consultation dentaire",
+            "color": "#c7d8d2"
+        }
+    ],
+    "appointments": [
+        {
+            "id": "a1",
+            "patientId": "p1",
+            "date": "2026-11-09",
+            "time": "09:00",
+            "duration": 30,
+            "type": "Suivi",
+            "practitioner": "Dr. Claire Moreau",
+            "status": "cancelled",
+            "room": "Cabinet 2"
+        },
+        {
+            "id": "a2",
+            "patientId": "p2",
+            "date": "2026-11-09",
+            "time": "10:30",
+            "duration": 45,
+            "type": "Bilan",
+            "practitioner": "Dr. Julien Roche",
+            "status": "cancelled",
+            "room": "Cabinet 1"
+        },
+        {
+            "id": "a3",
+            "patientId": "p3",
+            "date": "2026-11-09",
+            "time": "14:00",
+            "duration": 30,
+            "type": "Consultation",
+            "practitioner": "Dr. Claire Moreau",
+            "status": "cancelled",
+            "room": "Cabinet 2"
+        },
+        {
+            "id": "a4",
+            "patientId": "p4",
+            "date": "2026-11-10",
+            "time": "11:00",
+            "duration": 45,
+            "type": "Première visite",
+            "practitioner": "Dr. Julien Roche",
+            "status": "cancelled",
+            "room": "Cabinet 1"
+        },
+        {
+            "id": "a5",
+            "patientId": "p1",
+            "date": "2026-11-11",
+            "time": "16:00",
+            "duration": 30,
+            "type": "Suivi",
+            "practitioner": "Dr. Claire Moreau",
+            "status": "cancelled",
+            "room": "Cabinet 2"
+        },
+        {
+            "id": "06e31f92-2a97-4df6-82d0-1afa0d3237e6",
+            "patientId": "p1",
+            "date": "2026-11-09",
+            "time": "15:30",
+            "duration": 30,
+            "type": "Consultation",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "cancelled"
+        },
+        {
+            "id": "db92d9d9-ff39-44b3-b82c-98f76b8ea211",
+            "patientId": "p1",
+            "date": "2026-11-10",
+            "time": "16:00",
+            "duration": 30,
+            "type": "Consultation",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "confirmed"
+        },
+        {
+            "id": "c1f26a67-03c6-4a13-8a50-12e1e53c2e82",
+            "patientId": "p1",
+            "date": "2026-11-13",
+            "time": "10:30",
+            "duration": 30,
+            "type": "Détartrage",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "confirmed"
+        },
+        {
+            "id": "02ed4ca5-54af-4048-a651-ea9501121031",
+            "patientId": "p1",
+            "date": "2026-11-25",
+            "time": "20:30",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Olivier",
+            "room": "Cabinet 2",
+            "status": "cancelled"
+        },
+        {
+            "id": "8e6e9a3c-9454-4132-ab9c-dda66987a56c",
+            "patientId": "8f085f50-e1e3-46da-9071-73f083f5b2b8",
+            "date": "2026-11-28",
+            "time": "09:00",
+            "duration": 30,
+            "type": "Extraction",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "cancelled"
+        },
+        {
+            "id": "a6ff5ff2-2d91-4790-8514-1288d5e619c0",
+            "patientId": "8f085f50-e1e3-46da-9071-73f083f5b2b8",
+            "date": "2026-11-29",
+            "time": "15:30",
+            "duration": 30,
+            "type": "Urgence dentaire",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "cancelled"
+        },
+        {
+            "id": "4b67a815-c368-4a83-8fc8-4708bf06d7f0",
+            "patientId": "8f085f50-e1e3-46da-9071-73f083f5b2b8",
+            "date": "2026-12-04",
+            "time": "09:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "confirmed"
+        },
+        {
+            "id": "6d2ea68188d3e43bdb1e1686825b47a8",
+            "patientId": "cc95ebd6ec83b5bebf7f191c393d3492",
+            "date": "2026-12-10",
+            "time": "14:00",
+            "duration": 30,
+            "type": "Détartrage",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "cancelled"
+        },
+        {
+            "id": "ce284fa7339c0b3cbdca4b9eff947ef5",
+            "patientId": "b36b7c481f1b0fca86c9745dbea54f8c",
+            "date": "2026-12-11",
+            "time": "10:00",
+            "duration": 30,
+            "type": "Consultation",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "pending"
+        },
+        {
+            "id": "18f12d8b470c378aabfdbf6c35f7f7c6",
+            "patientId": "cc95ebd6ec83b5bebf7f191c393d3492",
+            "date": "2026-12-10",
+            "time": "14:00",
+            "duration": 30,
+            "type": "Détartrage",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "confirmed"
+        },
+        {
+            "id": "bf7a7e405a28c10d446bbafff7fff805",
+            "patientId": "1e8901fab1ad25ad29c3f390cdab4478",
+            "date": "2026-12-15",
+            "time": "14:00",
+            "duration": 30,
+            "type": "Détartrage",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "pending"
+        },
+        {
+            "id": "a3514039cc11d8bda82fa6d3aa8b0621",
+            "patientId": "fe48dbc8c3a020c7fa5d049cb245c633",
+            "date": "2026-12-19",
+            "time": "10:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Claire Moreau",
+            "room": "Cabinet 2",
+            "status": "confirmed"
+        },
+        {
+            "id": "08cae57a526019db165343ad7cd06736",
+            "patientId": "p1",
+            "date": "2026-12-17",
+            "time": "15:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "3d62fb3e45c1b4b1b2a669732785743e",
+            "patientId": "p1",
+            "date": "2026-12-20",
+            "time": "16:00",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "0d2b7277ece6149ea5f8635884bb48e0",
+            "patientId": "p1",
+            "date": "2027-01-31",
+            "time": "15:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "b35ed377d664a481f1dc58cd7d15ddcc",
+            "patientId": "p1",
+            "date": "2027-03-05",
+            "time": "16:00",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "e83663022714c5127358c1ba343c6dc0",
+            "patientId": "p1",
+            "date": "2027-02-08",
+            "time": "17:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "f92c033e3625e664ed22ed3f08acb6ae",
+            "patientId": "p1",
+            "date": "2027-02-27",
+            "time": "11:00",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "a8135fed0c6f57582d29bf27a1f29c75",
+            "patientId": "p1",
+            "date": "2027-01-13",
+            "time": "14:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "519147e05d4e5f90673ea3dd59df2dc0",
+            "patientId": "p1",
+            "date": "2027-02-20",
+            "time": "10:00",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "b1c55b1effa755b7e57b7cb592b31aee",
+            "patientId": "p1",
+            "date": "2027-03-08",
+            "time": "17:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "3f979577355b7d5cc73c0a2d793fe5da",
+            "patientId": "p1",
+            "date": "2027-03-02",
+            "time": "15:00",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "be7479c8f9b89535ee2f044d8be0d950",
+            "patientId": "p1",
+            "date": "2027-02-22",
+            "time": "17:00",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "2c68b98bad301b7ceb05bed94f94f353",
+            "patientId": "p1",
+            "date": "2027-02-11",
+            "time": "14:30",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "9b2251a0e84072fb609e477355952377",
+            "patientId": "p1",
+            "date": "2027-02-04",
+            "time": "16:30",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "a7b8ed33ccf0a38166b49d5caba2e08f",
+            "patientId": "p1",
+            "date": "2027-01-13",
+            "time": "10:30",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        },
+        {
+            "id": "ab9674d09abf7517a720a690da9378f9",
+            "patientId": "p1",
+            "date": "2027-03-04",
+            "time": "11:30",
+            "duration": 30,
+            "type": "Consultation dentaire",
+            "practitioner": "Dr. Test",
+            "room": "Cabinet Test",
+            "status": "pending"
+        },
+        {
+            "id": "c871a6cbc0cd3ac774069ab4ae5bb421",
+            "patientId": "p1",
+            "date": "2027-02-25",
+            "time": "10:30",
+            "duration": 30,
+            "type": "Suivi dentaire",
+            "practitioner": "Dr. Test Statut",
+            "room": "Cabinet Statut",
+            "status": "confirmed"
+        }
+    ],
+    "documents": [
+        {
+            "id": "dental-safety",
+            "title": "Règles de réponse de l’assistant dentaire",
+            "text": "L’assistant renseigne uniquement sur les services disponibles : détartrage, soin de carie, blanchiment, extraction et urgence dentaire. Le détartrage se réalise au cabinet. Ne jamais poser de diagnostic, proposer un traitement personnalisé ou inventer un service, un tarif, un horaire ou une politique du cabinet. En cas de doute, orienter vers l’équipe dentaire.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-1",
+            "title": "Quels soins dentaires sont proposés ?",
+            "text": "Les soins actuellement renseignés sont le détartrage, le soin de carie, le blanchiment, l'extraction et la prise en charge des urgences dentaires. Pour confirmer qu'un soin est adapté à votre situation, contactez l'équipe dentaire.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-2",
+            "title": "Le détartrage peut-il être réalisé à domicile ?",
+            "text": "Non. Selon les informations du cabinet, le détartrage se réalise au cabinet.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-3",
+            "title": "Comment prendre rendez-vous au cabinet ?",
+            "text": "Cette conversation ne confirme pas de rendez-vous. Utilisez les moyens de contact habituels du cabinet ou adressez-vous à l'accueil pour connaître les disponibilités.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-4",
+            "title": "Que faire en cas d'urgence dentaire ?",
+            "text": "Contactez rapidement le cabinet ou un professionnel dentaire pour être orienté. L'assistant ne peut pas évaluer une urgence ni poser de diagnostic ; en cas de danger immédiat, contactez les services d'urgence locaux.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-5",
+            "title": "L'assistant peut-il donner un diagnostic ou un tarif ?",
+            "text": "Non. L'assistant ne pose pas de diagnostic et ne fournit pas de tarif. Pour une évaluation, un plan de soin ou un devis, contactez directement l'équipe dentaire.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-6",
+            "title": "Proposez-vous des soins qui ne figurent pas dans cette liste ?",
+            "text": "Les informations disponibles ne permettent pas de le confirmer. Contactez le cabinet pour vérifier les soins proposés.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "dental-faq-7",
+            "title": "Quels sont les RDV possible a cette cabinet ?",
+            "text": "Lundi-Samedi 16h-20h.",
+            "builtIn": true,
+            "ragEnabled": true
+        },
+        {
+            "id": "410b70a3-e049-416f-bc87-6a1f7d84d1c8",
+            "title": "contact du docteur",
+            "text": "0340886736",
+            "createdAt": "2026-11-09T12:46:29.258Z",
+            "ragEnabled": true
+        },
+        {
+            "id": "58fae0a2-189a-4f3b-86cd-8261212b01c4",
+            "title": "tous les DNS",
+            "ragEnabled": true,
+            "text": "Configuration du Serveur DNS\n\nGuide complet, expliqué et pédagogique - Installation et configuration d'un serveur DNS BIND9 sous Linux\nCours sur le DNS\nPourquoi le DNS est-il indispensable ?\n\nLe DNS (Domain Name System) est souvent qualifié de \"annuaire téléphonique d'Internet\". Sans lui, vous devriez mémoriser des adresses IP comme 142.250.75.14 au lieu de simplement taper google.com. Voici pourquoi il est crucial :\n\n    Mémorisation humaine : Les humains retiennent mieux les noms que les nombres.\n    Flexibilité : Une adresse IP peut changer sans que les utilisateurs le remarquent.\n    Hiérarchie mondiale : Des milliards de noms sont organisés de manière distribuée.\n    Services essentiels : Messagerie (MX), sécurité (DNSSEC), équilibrage de charge, etc.\n\nLe DNS (Domain Name System) est un service essentiel d'Internet qui traduit les noms de domaine en adresses IP. Il fonctionne comme un annuaire distribué qui permet aux utilisateurs d'accéder aux sites web en utilisant des noms faciles à retenir plutôt que des adresses IP numériques.\nFonctionnement du DNS\n\nLe processus de résolution DNS suit plusieurs étapes :\n\n    Requête DNS : Le client envoie une requête pour résoudre un nom de domaine.\n    Résolveur DNS : Le résolveur interroge les serveurs DNS racine, TLD et autoritaires.\n    Réponse : Le serveur DNS retourne l'adresse IP correspondante au nom de domaine.\n    Cache : Les résultats sont mis en cache pour améliorer les performances.\n\nTypes d'enregistrements DNS\n\n    A\/AAAA : Mappe un nom de domaine vers une adresse IPv4\/IPv6\n    CNAME : Crée un alias pour un autre nom de domaine\n    MX : Spécifie les serveurs de messagerie pour le domaine\n    NS : Identifie les serveurs DNS autoritaires pour le domaine\n    PTR : Utilisé pour la résolution inverse (IP vers nom)\n    SOA : Contient des informations administratives sur la zone\n\nArchitecture DNS - Processus de résolution\nFigure 1: Processus de résolution DNS\nObjectif de cette configuration\n\nCe guide vous permettra de configurer un serveur DNS BIND9 qui fournira :\n\n    Résolution DNS pour le domaine \"formation.local\"\n    Résolution DNS inverse pour le réseau 192.168.10.0\/24\n    Serveur DNS avec adresse IP 192.168.10.15\n    Configuration de plusieurs enregistrements (A, CNAME, MX, PTR)\n\nÉtapes de Configuration\n\nCliquez sur chaque étape pour afficher les détails de configuration :\nDéplier toutes les étapes\nReplier toutes les étapes\nHaut de page\n1 Installation de BIND9\nUtilité & Importance de cette étape\n\nBIND9 (Berkeley Internet Name Domain, version 9) est le serveur DNS le plus utilisé au monde. Il équipe la majorité des serveurs DNS racine d'Internet. L'installer permet de :\n\n    Disposer d'un serveur DNS complet, gratuit et open-source\n    Obtenir les outils de diagnostic (dig, nslookup, named-checkconf)\n    Bénéficier des mises à jour de sécurité régulières\n    Comprendre le fonctionnement réel du DNS en le manipulant\n\nPourquoi bind9utils et bind9-doc ? Le premier fournit les outils de vérification de configuration (named-checkconf, named-checkzone), le second la documentation de référence.\n\nMettez à jour les paquets et installez BIND9 :\n\nsudo apt update\nsudo apt install bind9 bind9utils bind9-doc -y\n\nSignification ligne par ligne\n\nsudo apt update\n    Met à jour la liste des paquets disponibles depuis les dépôts configurés. Utilité : s'assurer d'installer les versions les plus récentes et d'éviter les conflits de dépendances.\nsudo apt install bind9 bind9utils bind9-doc -y\n    Installe les trois paquets essentiels. -y répond automatiquement \"oui\" à la confirmation. Utilité : gagner du temps dans un script ou une procédure automatisée.\n\nÀ retenir : Après installation, BIND9 démarre automatiquement. Vérifiez avec sudo systemctl status bind9.\n2 Configuration de base\nUtilité & Importance de cette étape\n\nLa configuration de base définit le comportement global du serveur DNS : sur quelles interfaces il écoute, qui peut l'interroger, comment il gère la récursion, etc. Une mauvaise configuration peut :\n\n    Ouvrir votre serveur à des attaques (amplification DNS, empoisonnement de cache)\n    Empêcher les clients légitimes de résoudre les noms\n    Provoquer des boucles de résolution infinies\n\nDeux fichiers sont essentiels : named.conf.options (options globales) et named.conf.local (déclaration des zones locales).\nA. Configuration des options principales\n\nÉditez le fichier de configuration principal :\n\nsudo nano \/etc\/bind\/named.conf.options\n\nAjoutez cette configuration :\n\noptions {\n    directory \"\/var\/cache\/bind\";\n    \n    \/\/ Écouter sur toutes les interfaces\n    listen-on { any; };\n    listen-on-v6 { none; };\n    \n    \/\/ Autoriser les requêtes du réseau local\n    allow-query { localhost; 192.168.10.0\/24; };\n    \n    \/\/ Forwarders DNS publics (optionnel)\n    forwarders {\n        8.8.8.8;\n        1.1.1.1;\n    };\n    \n    \/\/ Sécurité\n    recursion yes;\n    allow-recursion { localhost; 192.168.10.0\/24; };\n    \n    \/\/ Désactiver la version pour la sécurité\n    version \"DNS Server\";\n    \n    dnssec-validation auto;\n    auth-nxdomain no;\n};\n\nSignification ligne par ligne\n\ndirectory \"\/var\/cache\/bind\";\n    Répertoire de travail où BIND stocke ses fichiers temporaires et son cache. Utilité : isoler les données dynamiques des fichiers de configuration.\nlisten-on { any; };\n    Écoute sur toutes les interfaces IPv4. Utilité : permettre aux clients du réseau d'atteindre le serveur. En production, on restreindrait aux interfaces internes.\nlisten-on-v6 { none; };\n    Désactive l'écoute IPv6. Utilité : simplifier la configuration si le réseau est uniquement IPv4.\nallow-query { localhost; 192.168.10.0\/24; };\n    Autorise les requêtes DNS depuis localhost et le réseau local. Utilité : éviter que des inconnus utilisent votre serveur comme amplificateur.\nforwarders { 8.8.8.8; 1.1.1.1; };\n    Transfère les requêtes non résolues localement vers Google DNS et Cloudflare. Utilité : assurer la résolution des noms externes (google.com, etc.).\nrecursion yes;\n    Active la récursion. Utilité : permettre au serveur de résoudre des noms qu'il ne connaît pas en interrogeant d'autres serveurs.\nallow-recursion { localhost; 192.168.10.0\/24; };\n    Limite la récursion aux clients internes. Utilité : sécurité cruciale pour éviter les attaques par amplification DNS.\nversion \"DNS Server\";\n    Masque la version réelle de BIND. Utilité : empêcher les attaquants de cibler des vulnérabilités connues.\ndnssec-validation auto;\n    Active la validation DNSSEC automatique. Utilité : vérifier l'authenticité des réponses DNS pour se protéger contre l'empoisonnement de cache.\nauth-nxdomain no;\n    Ne pas répondre comme serveur autoritaire pour des domaines non configurés. Utilité : conformité avec les RFC et éviter les réponses erronées.\n\nAttention : allow-query et allow-recursion sont vos premières lignes de défense. Ne mettez jamais any; sans firewall devant !\nB. Configuration des zones\n\nÉditez le fichier des zones locales :\n\nsudo nano \/etc\/bind\/named.conf.local\n\nAjoutez cette configuration :\n\n\/\/ Zone directe (nom vers IP)\nzone \"formation.local\" {\n    type master;\n    file \"\/etc\/bind\/db.formation.local\";\n};\n\n\/\/ Zone inverse (IP vers nom)\nzone \"10.168.192.in-addr.arpa\" {\n    type master;\n    file \"\/etc\/bind\/db.192.168.10\";\n};\n\nSignification ligne par ligne\n\nzone \"formation.local\" { ... };\n    Déclare une zone DNS directe pour le domaine formation.local. Utilité : indiquer à BIND qu'il est responsable de ce domaine.\ntype master;\n    Définit ce serveur comme maître (autoritaire principal) pour la zone. Utilité : c'est lui qui détient la vérité sur ce domaine. On utiliserait type slave; pour un serveur secondaire.\nfile \"\/etc\/bind\/db.formation.local\";\n    Chemin vers le fichier contenant les enregistrements de la zone. Utilité : séparer la déclaration (named.conf.local) des données (fichier de zone).\nzone \"10.168.192.in-addr.arpa\" { ... };\n    Déclare la zone inverse. Utilité : permettre la résolution IP → nom. Le nom est l'adresse réseau 192.168.10.0\/24 écrite à l'envers, suivie de .in-addr.arpa (domaine spécial pour les reverse DNS).\n\nPourquoi in-addr.arpa ? C'est un domaine réservé par l'IANA pour la résolution inverse. L'ordre des octets est inversé car dans une adresse IP, l'octet le plus significatif est à gauche, tandis que dans un nom de domaine, c'est le contraire.\n3 Création des fichiers de zone\nUtilité & Importance de cette étape\n\nLes fichiers de zone sont le cœur du DNS : ils contiennent tous les enregistrements qui associent noms et adresses IP. Sans eux, BIND ne sait rien de votre domaine.\n\n    Zone directe : traduit les noms en adresses IP (ce que font 99% des requêtes)\n    Zone inverse : traduit les adresses IP en noms (utile pour les logs, la sécurité, le diagnostic)\n    SOA : définit les paramètres administratifs de la zone (contact, durée de cache, etc.)\n    NS : indique quels serveurs sont autoritaires pour la zone\n\nSans une zone correcte, votre domaine n'existe pas aux yeux du DNS.\nA. Zone directe\n\nCréez le fichier de zone directe :\n\nsudo nano \/etc\/bind\/db.formation.local\n\nAjoutez cette configuration :\n\n; Zone DNS pour formation.local\n$TTL    604800\n@       IN      SOA     ns1.formation.local. admin.formation.local. (\n                              2024010101    ; Serial\n                              604800        ; Refresh\n                              86400         ; Retry\n                              2419200       ; Expire\n                              604800 )      ; Negative Cache TTL\n\n; Serveurs DNS\n@       IN      NS      ns1.formation.local.\n\n; Enregistrements A\n@       IN      A       192.168.10.15\nns1     IN      A       192.168.10.15\nwww     IN      A       192.168.10.20\nftp     IN      A       192.168.10.21\nmail    IN      A       192.168.10.25\nserver  IN      A       192.168.10.5\nclient1 IN      A       192.168.10.30\nclient2 IN      A       192.168.10.31\n\n; Enregistrements MX pour les emails\n@       IN      MX      10      mail.formation.local.\n\n; Alias (CNAME)\nweb     IN      CNAME   www\n\nSignification ligne par ligne\n\n; Zone DNS pour formation.local\n    Commentaire (précédé de ;). Utilité : documenter le fichier pour les humains.\n$TTL 604800\n    Time To Live par défaut : 604800 secondes = 7 jours. Utilité : durée pendant laquelle les résolveurs peuvent mettre en cache les réponses. Plus c'est long, moins il y a de requêtes, mais plus les changements mettent du temps à se propager.\n@ IN SOA ns1.formation.local. admin.formation.local. (\n    @ = origine de la zone (formation.local). IN = classe Internet. SOA = Start Of Authority : définit le serveur primaire et le contact admin (le @ est remplacé par un point). Utilité : c'est l'enregistrement fondateur de toute zone.\n2024010101 ; Serial\n    Numéro de série de la zone. Utilité : à incrémenter à chaque modification. Les esclaves comparent ce numéro pour savoir s'ils doivent se synchroniser.\n604800 ; Refresh\n    Intervalle (7 jours) auquel les serveurs secondaires vérifient si la zone a changé. Utilité : maintenir la cohérence entre maître et esclaves.\n86400 ; Retry\n    Délai (1 jour) avant de réessayer si le refresh échoue. Utilité : résilience en cas de panne temporaire.\n2419200 ; Expire\n    Durée (28 jours) après laquelle les esclaves considèrent la zone comme obsolète s'ils n'ont pas pu contacter le maître. Utilité : éviter de servir des données trop anciennes.\n604800 ) ; Negative Cache TTL\n    Durée (7 jours) de cache des réponses négatives (nom inexistant). Utilité : limiter les requêtes répétées pour des noms qui n'existent pas.\n@ IN NS ns1.formation.local.\n    Déclare ns1.formation.local. comme serveur de noms autoritaire. Utilité : indispensable pour que les autres serveurs sachent qui interroger.\n@ IN A 192.168.10.15\n    Enregistrement A pour l'origine de la zone : formation.local pointe vers 192.168.10.15. Utilité : permettre d'accéder au domaine racine.\nns1 IN A 192.168.10.15\n    ns1.formation.local pointe vers 192.168.10.15. Utilité : résoudre le nom du serveur DNS lui-même.\nwww IN A 192.168.10.20\n    www.formation.local pointe vers 192.168.10.20. Utilité : héberger un site web interne.\nftp IN A 192.168.10.21\n    ftp.formation.local → 192.168.10.21. Utilité : service de transfert de fichiers.\nmail IN A 192.168.10.25\n    mail.formation.local → 192.168.10.25. Utilité : serveur de messagerie.\nserver IN A 192.168.10.5\n    server.formation.local → 192.168.10.5. Utilité : serveur de fichiers ou d'applications.\nclient1 IN A 192.168.10.30 \/ client2 IN A 192.168.10.31\n    Postes clients nommés. Utilité : identifier les machines du réseau par leur nom.\n@ IN MX 10 mail.formation.local.\n    Enregistrement MX (Mail eXchanger) avec priorité 10. Utilité : indiquer où envoyer les emails destinés à @formation.local. Plus la priorité est basse, plus le serveur est préféré.\nweb IN CNAME www\n    web.formation.local est un alias de www.formation.local. Utilité : éviter de dupliquer les adresses IP et faciliter les changements (un seul enregistrement A à modifier).\n\nAstuce : Le point final dans ns1.formation.local. est crucial : il indique un nom pleinement qualifié (FQDN). Sans lui, BIND ajouterait automatiquement le nom de zone, créant ns1.formation.local.formation.local..\nB. Zone inverse\n\nCréez le fichier de zone inverse :\n\nsudo nano \/etc\/bind\/db.192.168.10\n\nAjoutez cette configuration :\n\n; Zone inverse pour 192.168.10.0\/24\n$TTL    604800\n@       IN      SOA     ns1.formation.local. admin.formation.local. (\n                              2024010101    ; Serial\n                              604800        ; Refresh\n                              86400         ; Retry\n                              2419200       ; Expire\n                              604800 )      ; Negative Cache TTL\n\n; Serveurs DNS\n@       IN      NS      ns1.formation.local.\n\n; Enregistrements PTR\n15      IN      PTR     ns1.formation.local.\n15      IN      PTR     formation.local.\n20      IN      PTR     www.formation.local.\n21      IN      PTR     ftp.formation.local.\n25      IN      PTR     mail.formation.local.\n5       IN      PTR     server.formation.local.\n30      IN      PTR     client1.formation.local.\n31      IN      PTR     client2.formation.local.\n\nSignification ligne par ligne\n\n; Zone inverse pour 192.168.10.0\/24\n    Commentaire descriptif.\n$TTL 604800\n    Même TTL que la zone directe. Utilité : cohérence et performances.\n@ IN SOA ...\n    Identique à la zone directe mais adapté au réseau. Utilité : tout zone DNS doit avoir un SOA.\n@ IN NS ns1.formation.local.\n    Serveur de noms pour la zone inverse. Utilité : même logique que la zone directe.\n15 IN PTR ns1.formation.local.\n    192.168.10.15 correspond à ns1.formation.local. Utilité : résolution inverse pour le serveur DNS.\n15 IN PTR formation.local.\n    Plusieurs PTR peuvent pointer vers la même IP. Utilité : associer le domaine racine à la même machine.\n20 IN PTR www.formation.local.\n    192.168.10.20 → www.formation.local. Utilité : reverse DNS pour le serveur web.\n21 IN PTR ftp.formation.local.\n    Reverse DNS pour FTP.\n25 IN PTR mail.formation.local.\n    Reverse DNS pour le serveur mail.\n5 IN PTR server.formation.local.\n    Reverse DNS pour le serveur de fichiers.\n30 IN PTR client1.formation.local. \/ 31 IN PTR client2.formation.local.\n    Reverse DNS pour les clients.\n\nImportant : Dans la zone inverse, on n'écrit que le dernier octet (ex: 15) car la zone couvre tout 10.168.192.in-addr.arpa. Le nom complet se reconstruit automatiquement.\n4 Configuration de l'adresse IP statique\nUtilité & Importance de cette étape\n\nUn serveur DNS doit avoir une adresse IP fixe. Si son IP change, les clients qui la référencent dans leur configuration DNS ne pourront plus résoudre aucun nom. C'est aussi une exigence pour les enregistrements NS et SOA qui pointent vers une adresse précise.\n\n    Éviter les pannes de résolution\n    Permettre aux clients d'utiliser une adresse de confiance\n    Assurer la cohérence des enregistrements DNS\n    Faciliter le diagnostic et la supervision\n\nAssurez-vous que le serveur a une IP statique :\n\nsudo nano \/etc\/netplan\/01-netcfg.yaml\n\nnetwork:\n  version: 2\n  ethernets:\n    eth0:\n      addresses:\n        - 192.168.10.15\/24\n      gateway4: 192.168.10.1\n      nameservers:\n        addresses: [127.0.0.1, 8.8.8.8]\n\nAppliquez la configuration :\n\nsudo netplan apply\n\nSignification ligne par ligne\n\nnetwork:\n    Racine de la configuration Netplan. Utilité : point d'entrée pour la configuration réseau sous Ubuntu 18.04+.\nversion: 2\n    Version du format Netplan. Utilité : indiquer à Netplan comment interpréter le fichier.\nethernets:\n    Section des interfaces filaires. Utilité : regrouper les configurations des cartes Ethernet.\neth0:\n    Nom de l'interface réseau. Utilité : cibler la carte à configurer. Vérifiez le nom avec ip link.\naddresses: - 192.168.10.15\/24\n    Adresse IP statique avec masque \/24. Utilité : fixer l'adresse du serveur DNS.\ngateway4: 192.168.10.1\n    Passerelle par défaut. Utilité : permettre au serveur d'atteindre Internet (pour les forwarders).\nnameservers: addresses: [127.0.0.1, 8.8.8.8]\n    Serveurs DNS du serveur lui-même. Utilité : se référer à lui-même en premier (127.0.0.1) pour ses propres résolutions, puis Google en secours.\nsudo netplan apply\n    Applique la configuration réseau. Utilité : prise en compte immédiate sans redémarrage.\n\nÀ vérifier : après application, tapez ip a pour confirmer que l'adresse est bien 192.168.10.15.\n5 Démarrage et activation du service\nUtilité & Importance de cette étape\n\nBIND9 doit être démarré pour servir des requêtes, et activé pour redémarrer automatiquement après un reboot du serveur. Sans activation, une coupure de courant rendrait votre DNS indisponible jusqu'à une intervention manuelle.\n\nsudo systemctl start bind9\nsudo systemctl enable bind9\nsudo systemctl status bind9\n\nSignification ligne par ligne\n\nsudo systemctl start bind9\n    Démarre immédiatement le service BIND9. Utilité : rendre le DNS opérationnel sans attendre.\nsudo systemctl enable bind9\n    Active le démarrage automatique au boot. Utilité : garantir la disponibilité du service après un redémarrage.\nsudo systemctl status bind9\n    Affiche l'état du service. Utilité : vérifier qu'il est bien \"active (running)\" sans erreur.\n\n6 Configuration du firewall\nUtilité & Importance de cette étape\n\nLe DNS utilise le port 53 en UDP (pour les requêtes rapides) et en TCP (pour les réponses volumineuses et les transferts de zone). Sans ouverture de ces ports dans le firewall, aucune requête ne pourra atteindre votre serveur.\n\n    UDP 53 : requêtes standard (le cas le plus courant)\n    TCP 53 : réponses > 512 octets, DNSSEC, transferts de zone\n\nImportant : n'ouvrez ces ports que vers votre réseau local, jamais vers Internet, sauf si c'est un DNS public.\n\nsudo ufw allow 53\/tcp\nsudo ufw allow 53\/udp\n\nSignification ligne par ligne\n\nsudo ufw allow 53\/tcp\n    Autorise les connexions TCP sur le port 53. Utilité : permettre les gros échanges DNS et les transferts de zone.\nsudo ufw allow 53\/udp\n    Autorise les datagrammes UDP sur le port 53. Utilité : traiter les requêtes DNS classiques, bien plus nombreuses.\n\nSécurité : sur un serveur exposé, remplacez par sudo ufw allow from 192.168.10.0\/24 to any port 53 pour restreindre l'accès au réseau local.\n7 Tests sur le serveur Ubuntu\nUtilité & Importance de cette étape\n\nTester avant de déployer est une règle d'or en administration réseau. Un fichier de zone mal écrit peut empêcher BIND de démarrer ou provoquer des réponses erronées. Ces tests permettent de :\n\n    Détecter les erreurs de syntaxe avant qu'elles ne perturbent le service\n    Valider que les enregistrements répondent correctement\n    Comprendre le comportement du serveur en conditions réelles\n    Disposer d'une base de référence pour les futurs diagnostics\n\nA. Vérification de la syntaxe des fichiers\n\nsudo named-checkconf\nsudo named-checkzone formation.local \/etc\/bind\/db.formation.local\nsudo named-checkzone 10.168.192.in-addr.arpa \/etc\/bind\/db.192.168.10\n\nSignification ligne par ligne\n\nsudo named-checkconf\n    V",
+            "createdAt": "2026-11-09T17:02:14.716Z"
+        },
+        {
+            "id": "f03fa6c1-eec6-4c50-be12-72350a9b11b5",
+            "title": "Test de procédure",
+            "text": "Le patient doit apporter sa carte Vitale et une pièce d’identité lors de sa consultation.",
+            "createdAt": "2026-11-13T04:57:07.470Z",
+            "ragEnabled": true
+        },
+        {
+            "id": "a9ceb3eb-965d-4e90-865a-5b94db94078f",
+            "title": "disponibiliter du cabinet",
+            "text": "de lundi-dimanche 16h-20h",
+            "createdAt": "2026-11-28T02:38:26.377Z",
+            "builtIn": false,
+            "ragEnabled": true
+        },
+        {
+            "id": "ca1d093009c335742291b4d979811d13",
+            "title": "Test doc",
+            "text": "Ceci est un document de test pour le RAG.",
+            "createdAt": "2026-12-01T20:57:09+01:00",
+            "builtIn": false,
+            "ragEnabled": true
+        },
+        {
+            "id": "9d9f5f54f4ed911fc1aff2577ff30a59",
+            "title": "Bonjour",
+            "text": "bonjour, que je dois faire pour vous?",
+            "createdAt": "2026-12-07T08:33:55+01:00",
+            "builtIn": false,
+            "ragEnabled": true
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "13f22c31-9d45-43b5-b443-3b7bf60f4bea",
+    "email": "admin@cabinet.local",
+    "hash": "$2b$10$j1I3GsGMToGi8EmTzJgqJeD5gwdIQGNnKC84vhjClt341qyKPLlcS",
+    "role": "admin",
+    "name": "Administrateur",
+    "createdAt": "2026-11-27T20:57:36.147Z"
+  },
+  {
+    "id": "e33fd744-d8f5-4890-bc18-ff695c1c4c12",
+    "email": "jean@gmail.com",
+    "hash": "$2b$10$k7j4tXZPZaJeenK4i8rHaunJC7YnD9IzDluSD4tX74T0u3Y/c7r/2",
+    "role": "patient",
+    "name": "jean",
+    "createdAt": "2026-11-27T20:59:10.191Z"
+  }
+]

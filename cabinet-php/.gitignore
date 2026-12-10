@@ -1,0 +1,31 @@
+# Dépendances
+vendor/
+node_modules/
+
+# Env
+.env
+.env.local
+
+# Données persistées
+data/*.tmp
+data/.write.lock
+data/rate-limit/
+
+# Cookies de test
+cookies*.txt
+
+# Logs
+*.log
+
+# Sauvegardes
+*.bak
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

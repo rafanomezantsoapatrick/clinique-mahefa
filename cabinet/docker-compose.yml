@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: cabinet-backend:latest
+    container_name: cabinet-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=4000
+      - CLINIC_TZ=${CLINIC_TZ:-Europe/Paris}
+      - FRONTEND_ORIGIN=${FRONTEND_ORIGIN:-http://localhost}
+      - CLINIC_DATA_PATH=/app/data/clinic-data.json
+      - CLINIC_USERS_PATH=/app/data/users.json
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "4000:4000"
+    networks:
+      - cabinet-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    image: cabinet-frontend:latest
+    container_name: cabinet-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - cabinet-net
+
+networks:
+  cabinet-net:
+    driver: bridge

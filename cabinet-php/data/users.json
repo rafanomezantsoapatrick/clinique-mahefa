@@ -1,0 +1,98 @@
+[
+    {
+        "id": "cd04a6a1a800557a0a5027ce1871c4c9",
+        "email": "admin@cabinet.local",
+        "hash": "$2y$10$WN\/2KtUs4N6Naf07tcqlnO1QdNJ1GulY3y.25\/eQ.PQ2wxBam6cRm",
+        "role": "admin",
+        "name": "Administrateur",
+        "createdAt": "2026-11-30T23:32:42+01:00"
+    },
+    {
+        "id": "3bdce5f445068840ed947e252db7a995",
+        "email": "test@test.fr",
+        "hash": "$2y$10$nbmpEmciQfvLm\/c.maJpJujAhjpT5w6Up1SGYEGesq.qC9ZLmWXvC",
+        "role": "patient",
+        "name": "Test Patient",
+        "createdAt": "2026-12-01T20:53:44+01:00"
+    },
+    {
+        "id": "b2067fbcf816f81c975722171eb34e07",
+        "email": "new@test.fr",
+        "hash": "$2y$10$G1reLfExa0KCLFZFiu4UBejHwTkKPx9WWHcwaxpyYPJIA4\/Nyuoie",
+        "role": "patient",
+        "name": "Nouveau Patient",
+        "createdAt": "2026-12-01T21:01:46+01:00"
+    },
+    {
+        "id": "f4e9d3db44e46728e1f51c186cedb75d",
+        "email": "patient2026@test.fr",
+        "hash": "$2y$10$GMTPxKamKAD7YGUORwnnn.JJ\/bT1yHSFItCNIAtRsbJS\/f4r7jz.O",
+        "role": "patient",
+        "name": "Patient 2026",
+        "createdAt": "2026-12-01T21:03:23+01:00"
+    },
+    {
+        "id": "03723cfaa41daa5dbdd121de6d818c5a",
+        "email": "patient2028@test.fr",
+        "hash": "$2y$10$IrFLGPEP5.69V1veD9x3K.7okvw9hkcUuzZLFD6lB6Lo9PTsQ7pAu",
+        "role": "patient",
+        "name": "Patient 2028",
+        "createdAt": "2026-12-01T21:07:40+01:00"
+    },
+    {
+        "id": "86628303f4545f327df26a5703a18fac",
+        "email": "patient2029@test.fr",
+        "hash": "$2y$10$Cp\/IePO5Tse6dNyimChnJuLovXYZsNoejbl6vPKic\/\/8Pg7V8sUB6",
+        "role": "patient",
+        "name": "Patient 2029",
+        "createdAt": "2026-12-01T21:09:49+01:00"
+    },
+    {
+        "id": "b6eb254c1209cad87fdba0a30e8f7197",
+        "email": "patient2030@test.fr",
+        "hash": "$2y$10$F0y9k5d1PAOMWabJAeL\/ae6wzQDuxkhYdXFEBn8GBPRZLlPhoUr22",
+        "role": "patient",
+        "name": "Patient 2030",
+        "createdAt": "2026-12-01T21:14:27+01:00"
+    },
+    {
+        "id": "f142906c682586e460c8d135bccbf8c2",
+        "email": "patient2031@test.fr",
+        "hash": "$2y$10$xNUGdhPYHFWfsygFqKDACOubnSKTdyf4f9X6fsXB7eyeUtzac8cQy",
+        "role": "patient",
+        "name": "Patient 2031",
+        "createdAt": "2026-12-01T21:17:48+01:00"
+    },
+    {
+        "id": "456f5dd285de4a29fc00df964ff7d5d4",
+        "email": "jean@gmail.com",
+        "hash": "$2y$10$pmjG4wcGTMSFYDGNk4Q97enyKz\/SYi7CLVN4loDD9KkI0luVc9emm",
+        "role": "patient",
+        "name": "Jean",
+        "createdAt": "2026-12-02T07:16:00+01:00"
+    },
+    {
+        "id": "64378a02810f0377c5b4a33435952c61",
+        "email": "patient-unique-2026@test.fr",
+        "hash": "$2y$10$v\/ZHqdC58m9kKkcP7huCL.EYzNSCX0FMW18sVn0dKKdS2cxGwzzym",
+        "role": "patient",
+        "name": "Patient Unique",
+        "createdAt": "2026-12-03T16:58:55+01:00"
+    },
+    {
+        "id": "3da37cf44ccc104097cd9d9d4ee168ac",
+        "email": "jean80@gmail.com",
+        "hash": "$2y$10$6ndIhf2GNpd6aP1D\/K9Gie52I\/q06omOH2XOqBgN.Tkdb7ZmKto2W",
+        "role": "patient",
+        "name": "Jpatrick",
+        "createdAt": "2026-12-07T08:27:47+01:00"
+    },
+    {
+        "id": "9ba882d1388e0fba085770ba0f533757",
+        "email": "test-1796911042@phpunit.fr",
+        "hash": "$2y$10$TXQ7Kjvc6iJVfrCL9FRrnOnc0WcRgqzP\/vOUDBLGCDhJRuwr4IAbK",
+        "role": "patient",
+        "name": "Test PHPUnit",
+        "createdAt": "2026-12-10T14:57:22+01:00"
+    }
+]

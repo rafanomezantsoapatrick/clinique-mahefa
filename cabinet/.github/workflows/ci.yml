@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-backend:
+    name: Tests Backend PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pcov
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+        working-directory: ./cabinet-php
+      - name: Run PHPUnit
+        run: ./vendor/bin/phpunit --coverage-text
+        working-directory: ./cabinet-php
+
+  test-frontend:
+    name: Tests Frontend React
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: ./cabinet/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./cabinet
+      - name: Run Vitest
+        run: npm run test:coverage
+        working-directory: ./cabinet

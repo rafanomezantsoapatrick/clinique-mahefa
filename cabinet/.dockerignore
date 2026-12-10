@@ -1,0 +1,17 @@
+npm-debug.log*
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+data
+dist
+coverage
+.vscode
+.idea
+*.md
+!README.md
+get-docker.sh
+scripts
+Dockerfile*
+docker-compose*.yml
