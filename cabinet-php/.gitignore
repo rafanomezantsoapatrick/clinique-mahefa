@@ -6,20 +6,15 @@ node_modules/
 .env
 .env.local
 
-# Données persistées
-data/*.tmp
-data/.write.lock
-data/rate-limit/
-
-# Cookies de test
-cookies*.txt
+# Données SQLite
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
 
 # Logs
 *.log
-
-# Sauvegardes
-*.bak
-*.tmp
+.phpunit.result.cache
 
 # IDE
 .vscode/
@@ -29,3 +24,7 @@ cookies*.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Sauvegardes
+*.bak
+*.tmp
