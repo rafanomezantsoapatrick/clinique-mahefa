@@ -10,6 +10,8 @@ jobs:
   test-backend:
     name: Tests Backend PHP
     runs-on: ubuntu-latest
+    env:
+      JWT_SECRET: test-secret-for-ci-0123456789abcdef0123456789abcdef
     steps:
       - uses: actions/checkout@v4
       - name: Setup PHP
@@ -21,7 +23,9 @@ jobs:
         run: composer install --no-interaction --prefer-dist
         working-directory: ./cabinet-php
       - name: Run PHPUnit
-        run: ./vendor/bin/phpunit --coverage-text
+        run: |
+          export JWT_SECRET="test-secret-for-ci-0123456789abcdef0123456789abcdef"
+          ./vendor/bin/phpunit --coverage-text
         working-directory: ./cabinet-php
 
   test-frontend:
