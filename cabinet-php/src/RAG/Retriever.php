@@ -7,11 +7,22 @@ class Retriever
 {
     public static function getKnowledgeBase(): array
     {
-        $data = Store::loadClinic();
-        $docs = $data['documents'] ?? [];
+        $pdo = \App\Data\Database::getInstance();
+        $stmt = $pdo->query("SELECT * FROM documents WHERE rag_enabled = 1");
+        $docs = $stmt->fetchAll();
+
+        $result = array_map(function($d) {
+            return [
+                "id" => $d["id"],
+                "title" => $d["title"],
+                "text" => $d["text"],
+                "builtIn" => (bool)$d["built_in"],
+                "ragEnabled" => (bool)$d["rag_enabled"],
+            ];
+        }, $docs);
+
         $chunks = [];
-        foreach ($docs as $doc) {
-            if (($doc['ragEnabled'] ?? true) === false) continue;
+        foreach ($result as $doc) {
             $chunks = array_merge($chunks, Chunker::chunk($doc));
         }
         return $chunks;

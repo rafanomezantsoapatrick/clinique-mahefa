@@ -1,25 +1,48 @@
 <?php
 use App\Auth;
-use App\Data\Store;
+use App\Data\Database;
 use App\Utils\DateHelper;
 
 return function($router) {
     $router->get('/api/appointments', function() {
         Auth::requireAdmin();
-        $data = Store::loadClinic();
-        $appointments = $data['appointments'] ?? [];
-        // Joindre le patient
-        foreach ($appointments as &$a) {
-            foreach ($data['patients'] as $p) {
-                if ($p['id'] === $a['patientId']) { $a['patient'] = $p; break; }
-            }
-        }
-        echo json_encode(array_values($appointments));
+        $pdo = Database::getInstance();
+        $stmt = $pdo->query("
+            SELECT a.*, p.name as patient_name, p.initials, p.color
+            FROM appointments a
+            LEFT JOIN patients p ON a.patient_id = p.id
+            ORDER BY a.date DESC, a.time DESC
+        ");
+        $appointments = $stmt->fetchAll();
+
+        // Reformater pour correspondre à l'API attendue
+        $result = array_map(function($a) {
+            return [
+                'id' => $a['id'],
+                'patientId' => $a['patient_id'],
+                'date' => $a['date'],
+                'time' => $a['time'],
+                'duration' => (int)$a['duration'],
+                'type' => $a['type'],
+                'practitioner' => $a['practitioner'],
+                'status' => $a['status'],
+                'room' => $a['room'],
+                'patient' => $a['patient_name'] ? [
+                    'id' => $a['patient_id'],
+                    'name' => $a['patient_name'],
+                    'initials' => $a['initials'],
+                    'color' => $a['color'],
+                ] : null,
+            ];
+        }, $appointments);
+
+        echo json_encode($result);
     });
 
     $router->post('/api/appointments', function() {
         Auth::requireAdmin();
         $body = json_decode(file_get_contents('php://input'), true);
+
         $patientId = $body['patientId'] ?? '';
         $date = $body['date'] ?? '';
         $time = $body['time'] ?? '';
@@ -44,25 +67,34 @@ return function($router) {
             return;
         }
 
-        $data = Store::loadClinic();
-        $patient = null;
-        foreach ($data['patients'] as $p) {
-            if ($p['id'] === $patientId) { $patient = $p; break; }
-        }
+        $pdo = Database::getInstance();
+
+        // Vérifier que le patient existe
+        $stmt = $pdo->prepare("SELECT * FROM patients WHERE id = ?");
+        $stmt->execute([$patientId]);
+        $patient = $stmt->fetch();
+
         if (!$patient) {
             http_response_code(404);
             echo json_encode(['error' => 'Patient inconnu.']);
             return;
         }
 
-        // Conflits
+        // Détection de conflits
         $reqStart = (int)substr($time, 0, 2) * 60 + (int)substr($time, 3, 2);
         $reqEnd = $reqStart + $duration;
-        foreach ($data['appointments'] as $a) {
-            if ($a['date'] !== $date || $a['status'] === 'cancelled') continue;
-            if ($a['practitioner'] !== $practitioner && $a['room'] !== $room) continue;
+
+        $stmt = $pdo->prepare("
+            SELECT * FROM appointments 
+            WHERE date = ? AND status != 'cancelled' 
+            AND (practitioner = ? OR room = ?)
+        ");
+        $stmt->execute([$date, $practitioner, $room]);
+        $existing = $stmt->fetchAll();
+
+        foreach ($existing as $a) {
             $start = (int)substr($a['time'], 0, 2) * 60 + (int)substr($a['time'], 3, 2);
-            $end = $start + $a['duration'];
+            $end = $start + (int)$a['duration'];
             if ($reqStart < $end && $start < $reqEnd) {
                 http_response_code(409);
                 echo json_encode(['error' => 'Créneau déjà occupé.']);
@@ -70,9 +102,10 @@ return function($router) {
             }
         }
 
+        // Créer le rendez-vous
         $appointment = [
             'id' => bin2hex(random_bytes(16)),
-            'patientId' => $patientId,
+            'patient_id' => $patientId,
             'date' => $date,
             'time' => $time,
             'duration' => $duration,
@@ -81,8 +114,17 @@ return function($router) {
             'room' => $room,
             'status' => 'pending',
         ];
-        $data['appointments'][] = $appointment;
-        Store::saveClinic($data);
+
+        $stmt = $pdo->prepare("
+            INSERT INTO appointments (id, patient_id, date, time, duration, type, practitioner, room, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
+        $stmt->execute([
+            $appointment['id'], $appointment['patient_id'], $appointment['date'],
+            $appointment['time'], $appointment['duration'], $appointment['type'],
+            $appointment['practitioner'], $appointment['room'], $appointment['status']
+        ]);
+
         http_response_code(201);
         echo json_encode(array_merge($appointment, ['patient' => $patient]));
     });
@@ -100,21 +142,28 @@ return function($router) {
             return;
         }
 
-        $data = Store::loadClinic();
-        foreach ($data['appointments'] as &$a) {
-            if ($a['id'] === $id) {
-                if ($a['status'] === 'cancelled' && $status !== 'cancelled') {
-                    http_response_code(409);
-                    echo json_encode(['error' => 'Un rendez-vous annulé ne peut pas être réactivé.']);
-                    return;
-                }
-                $a['status'] = $status;
-                Store::saveClinic($data);
-                echo json_encode($a);
-                return;
-            }
+        $pdo = Database::getInstance();
+
+        $stmt = $pdo->prepare("SELECT * FROM appointments WHERE id = ?");
+        $stmt->execute([$id]);
+        $appointment = $stmt->fetch();
+
+        if (!$appointment) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Rendez-vous introuvable.']);
+            return;
         }
-        http_response_code(404);
-        echo json_encode(['error' => 'Rendez-vous introuvable.']);
+
+        if ($appointment['status'] === 'cancelled' && $status !== 'cancelled') {
+            http_response_code(409);
+            echo json_encode(['error' => 'Un rendez-vous annulé ne peut pas être réactivé.']);
+            return;
+        }
+
+        $stmt = $pdo->prepare("UPDATE appointments SET status = ? WHERE id = ?");
+        $stmt->execute([$status, $id]);
+
+        $appointment['status'] = $status;
+        echo json_encode($appointment);
     });
 };

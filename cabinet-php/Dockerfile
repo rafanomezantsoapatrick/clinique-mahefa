@@ -1,6 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM php:8.3-cli-alpine
 
+# Installer les dépendances système et activer SQLite
+RUN apk add --no-cache sqlite-dev \
+    && docker-php-ext-install pdo_sqlite
+
 WORKDIR /app
 
 # Copier tout le projet (y compris vendor/ déjà installé)
