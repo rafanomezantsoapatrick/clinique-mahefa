@@ -9,8 +9,9 @@ class AuthTest extends TestCase
 {
     protected function setUp(): void
     {
-        if (!isset($_ENV['JWT_SECRET'])) {
-            Config::load();
+        // Toujours définir JWT_SECRET (pour le CI et le local)
+        if (empty($_ENV['JWT_SECRET'])) {
+            $_ENV['JWT_SECRET'] = 'test-secret-for-ci-0123456789abcdef0123456789abcdef';
         }
     }
 
